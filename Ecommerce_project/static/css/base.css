@@ -1,0 +1,28 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  background-color: #ebf4dd;
+}
+
+.main {
+  
+  min-height: 80dvh;
+  padding: 20px;
+  display: flex;
+  
+}
+.messages li {
+  list-style: none;
+  color: crimson;
+  font-weight: bold;
+  font-size: large;
+}
+.gradient-text {
+  background-image: linear-gradient(90deg, rgb(55, 150, 66), blue);
+  background-clip: text;
+  color: transparent;
+  
+}

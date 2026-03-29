@@ -1,0 +1,25 @@
+.main-product{
+	width: 60%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+table{
+	background-color:#ebf4dd;
+	color: rgb(145, 94, 31);
+}
+th{
+	padding: 10px;
+	
+}
+.items{
+	align-items: center;
+	text-align: center;
+	font-size: 1.3em;
+}
+.add{
+	padding: 10px;
+	background-color: #5a7863;
+	color: #ebf4dd;
+	border-radius: 15px;
+}

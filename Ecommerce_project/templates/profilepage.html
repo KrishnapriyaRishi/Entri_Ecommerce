@@ -1,0 +1,23 @@
+{%extends 'base.html'%} {%block title%}
+<title>Registration page</title>{%endblock%} {%block link%}
+<link rel="stylesheet" href="/static/css/profilepage.css" />
+{%endblock%} {%block content%}
+<div class="outer">
+   <h2 class="gradient-text">Profile - {{prof.user.username}}</h2>
+   <br>
+  <div class="main_profile">
+    <div class="left">
+      <img src="/{{prof.profile_pic}}" alt="profile_image" class="pro_image" />
+    </div>
+    <div class="right">
+     
+      <p class="gradient-text">Bio - {{prof.bio}}</p>
+      <p class="gradient-text">Phone - {{prof.phone}}</p>
+      <p class="gradient-text">Email - {{prof.email}}</p>
+    </div>
+  </div>
+   <a href="{% url 'editProfilePage' %}" class="buttonStyle">Edit Profile</a>
+  <br /><br /><br />
+</div>
+
+{%endblock%}

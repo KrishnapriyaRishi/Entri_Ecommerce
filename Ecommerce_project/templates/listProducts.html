@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{%block title%}
+<title>Products</title>
+{%endblock%}
+{%block link%}
+<link rel="stylesheet" href="/static/css/listProducts.css">
+{%endblock%}
+
+
+{%block content%}
+<div class="main-product">
+	<h2>Products</h2>
+	<br><br>
+	
+	<table border="2px solid teal"><tr class="items"><th>PRODUCT</th><th>&nbsp;&nbsp;&nbsp;PRICE</th><th>&nbsp;&nbsp;&nbsp;ACTION</th></tr>
+	{%for i in pro%}
+		<tr class="items"><td><img src="/{{i.productImage}}" alt="productImage" width="150px" height="5%"><br><br>
+		{{i.productName}}</td>
+	<td>&nbsp;&nbsp;&nbsp;Rs.{{i.productPrice}} /kg</td>
+			{%if request.user.is_authenticated%}
+				<td>&nbsp;&nbsp;&nbsp;<a href="{% url 'addToCart' i.id %}"><button class="add">Add to Cart</button></a><br>
+</td>
+			{%else%}
+				<td>&nbsp;&nbsp;&nbsp;<p><a href="{% url 'login' %}">Login to proceed</a></p></td>
+			{%endif%}
+
+</tr>
+	{%endfor%}
+	</table>
+	
+</div>
+{%endblock%}

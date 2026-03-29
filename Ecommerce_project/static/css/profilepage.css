@@ -1,0 +1,65 @@
+.outer{
+	width: 100%;
+	min-height: 50vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 10px;
+	gap: 10px;
+}
+.main_profile{
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+}
+h2{
+	text-align: center;
+	font-size: 2em;
+}
+.pro_image {
+  width: 12vw;
+  min-height: 120px;
+  border-radius: 20px;
+}
+.left{
+	display: flex;
+	padding: 20px;
+}
+.right{
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+	font-size: 1.4em;
+}
+.buttonStyle{
+	width: 20%;
+	min-height: 20px;
+	padding: 10px;
+	border-radius: 15px;
+	background-color: #5a7863;
+	color: #ebf4dd;
+	font-size: 1.3em;
+	text-align: center;
+	align-self: center;
+}
+.buttonStyle:hover{
+	text-decoration: none;
+	background-color: brown;
+	color: #ebf4dd;
+}
+
+@media screen and (max-width: 768px) {
+  .main_profile {
+    display: flex;
+    flex-direction: column;
+  }
+  .pro_image {
+    width: 5vw;
+    min-height: 100px;
+  }
+  .buttonStyle {
+    font-size: 1.2em;
+  }
+}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{%block title%}
+<title>Products</title>
+{%endblock%}
+{%block link%}
+<link rel="stylesheet" href="/static/css/cartpage.css">
+{%endblock%}
+
+
+
+{%block content%}
+<div class="main-cart">
+  <h2>Added Products</h2>
+  <br /><br />
+
+  {% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+        {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}{% endif %}
+        {{ message }}
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+  
+  <table border="2px solid teal">
+    <tr class="items">
+      <th>&nbsp;&nbsp;&nbsp;PRODUCT&nbsp;&nbsp;&nbsp;</th>
+      <th>&nbsp;&nbsp;&nbsp;NAME&nbsp;&nbsp;&nbsp;</th>
+      <th>&nbsp;&nbsp;&nbsp;PRICE&nbsp;&nbsp;&nbsp;</th>
+      <th>&nbsp;&nbsp;&nbsp;QUATITY&nbsp;&nbsp;&nbsp;</th>
+	  <th>&nbsp;&nbsp;&nbsp;TOTAL&nbsp;&nbsp;&nbsp;</th>
+      <th>&nbsp;&nbsp;&nbsp;ACTION&nbsp;&nbsp;&nbsp;</th>
+    </tr>
+    {%for i in cartItem%}
+	
+    <tr class="items">
+      <td>
+        <img
+          src="/{{i.cartItem_product.productImage}}"
+          alt="productImage"
+          width="150px"
+          height="5%"
+        />
+      </td>
+      <td>&nbsp;&nbsp;&nbsp;{{i.cartItem_product.productName}}&nbsp;&nbsp;&nbsp;</td>
+      <td>&nbsp;&nbsp;&nbsp;Rs.{{i.cartItem_product.productPrice}} /kg&nbsp;&nbsp;&nbsp;</td>
+      <td class="qty">
+        <a href="{% url 'decreaseQty' i.id %}"
+          ><button class="smallButton_cart">-</button></a
+        >&nbsp;&nbsp;{{i.cartItem_qty}}&nbsp;&nbsp;<a
+          href="{% url 'increaseQty' i.id%}"
+          ><button class="smallButton_cart">+</button></a
+        >
+      </td>
+	  
+	  <td>&nbsp;&nbsp;&nbsp;Rs.{{i.subtotal}} &nbsp;&nbsp;&nbsp;</td>
+	  
+      {%if request.user.is_authenticated%}
+      <td>
+        &nbsp;&nbsp;&nbsp;<a href="{% url 'removeItem' i.id %}"
+          ><button class="button_cart">&nbsp;&nbsp;Remove&nbsp;&nbsp;</button></a
+        >
+      </td>
+      {%else%}
+      <td>
+        &nbsp;&nbsp;&nbsp;
+        <p><a href="{% url 'login' %}">Login to proceed</a></p>
+      </td>
+      {%endif%}
+    </tr>
+	
+    {%endfor%}
+  </table>
+  <br><br>
+  <h3>Total Amount - Rs.{{total}}</h3>
+
+ 
+  
+ 
+</div>
+{%endblock%}

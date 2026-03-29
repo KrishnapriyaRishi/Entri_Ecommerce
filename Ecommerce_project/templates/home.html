@@ -1,0 +1,44 @@
+
+
+{%extends 'base.html'%}
+
+{%block title%}
+<title>Home</title> {%endblock%}
+
+
+{% block link %}
+<link rel="stylesheet" href="/static/css/home.css">
+{%endblock%}
+
+
+        {%block content %}
+       
+<div class="main_home">
+
+		{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+        {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}{% endif %}
+        {{ message }}
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+        <h1 class="gradient-text">Welcome to K-mart</h1>
+        
+        <div class="showCategory">
+            {% for i in category%}
+            <div class="card"><img src="/{{i.category_image}}" alt="category_img" class="p_image"><br><br>
+                <a href="{% url 'viewProducts' i.category_name %}"><h2>{{i.category_name}}</h2></a>
+            </div>
+
+            {%endfor%}
+        </div>
+ </div>
+ 
+        {%endblock%}
+     
+   
+    
